@@ -21,6 +21,8 @@ async function createSessionFromUrl(url: string) {
     const { params, errorCode} = getQueryParams(url);
     if (errorCode) throw new Error(`Error code ${errorCode}`);
     
+    if (params.error) throw new Error(params.error_description ?? params.error);
+
     const {access_token, refresh_token} = params;
 
     if (!access_token) return;
