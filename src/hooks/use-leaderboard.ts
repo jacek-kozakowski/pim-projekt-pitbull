@@ -1,5 +1,5 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 import {supabase} from '@/lib/supabase';
 
@@ -17,8 +17,12 @@ export function useLeaderboard(period: Period) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
+    const lastRequest = useRef(0);
+
     const load = useCallback(async () => {
+        const request = ++lastRequest.current;
         const { data, error } = await supabase.rpc('leaderboard', { p_period: period });
+        if (request !== lastRequest.current) return;
         if (error) setError('Nie udało się pobrać rankingu. Sprawdź połączenie z internetem i spróbuj ponownie. ' + error.message);
         else { 
             setError(null);
