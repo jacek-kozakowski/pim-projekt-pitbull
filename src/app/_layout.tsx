@@ -2,6 +2,7 @@ import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import AppTabs from '@/components/app-tabs';
 import LoginScreen from '@/components/login-screen';
 import NickScreen from '@/components/nick-screen';
+import ProfileErrorScreen from '@/components/profile-error-screen';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AuthProvider, useAuth } from '@/lib/auth';
@@ -18,12 +19,12 @@ SplashScreen.preventAutoHideAsync();
 
 
 function Gate() {
-  const { session, profile, loading, refreshProfile } = useAuth();
+  const { session, profile, loading, hasProfileError, refreshProfile } = useAuth();
 
 
   if (loading) return null;
   if (!session) return <LoginScreen />;
-  if (!profile) return null;
+  if (!profile) return hasProfileError ? <ProfileErrorScreen onRetry={() => refreshProfile()} /> : null;
   if (!profile.nick_confirmed) return <NickScreen onDone={() => refreshProfile()} />;
   return <AppTabs />;
 }
