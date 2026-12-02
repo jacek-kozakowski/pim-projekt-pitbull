@@ -84,19 +84,14 @@ export default function GameScreen() {
     setSpinning(true);
     clearTimeout(resultTimer.current);
     setLastWin(null);
-    setShownBalance(balance - bet);
-    showChange(-bet, BET_VISIBLE_MS);
+    hideChange();
 
     haptic.impact();
-    playSpin();
 
     const { data, error } = await supabase.rpc("spin", { p_bet: bet });
 
     if (error) {
-      stopSpin();
       setSpinning(false);
-      setShownBalance(null);
-      hideChange();
       const msg = error.message;
       Alert.alert(
         "Błąd",
@@ -109,6 +104,9 @@ export default function GameScreen() {
       refreshProfile();
       return;
     }
+    playSpin();
+    setShownBalance(balance - bet);
+    showChange(-bet, BET_VISIBLE_MS);
     stopped.current = 0;
     winRef.current = data.win;
     setReels(data.reels);

@@ -3,6 +3,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { setAudioModeAsync, useAudioPlayer, type AudioPlayer } from "expo-audio";
 import { useEffect } from "react";
 
+const PLAYER_OPTIONS = { downloadFirst: true };
+
 async function soundOn() {
   const v = await AsyncStorage.getItem("sound");
   return v !== "off";
@@ -18,9 +20,9 @@ async function restartAndPlay(player: AudioPlayer) {
 }
 
 export function useGameSounds() {
-  const spin = useAudioPlayer(require("@/assets/sounds/spin.mp3"));
-  const win = useAudioPlayer(require("@/assets/sounds/win.mp3"));
-  const bigWin = useAudioPlayer(require("@/assets/sounds/bigwin.mp3"));
+  const spin = useAudioPlayer(require("@/assets/sounds/spin.mp3"), PLAYER_OPTIONS);
+  const win = useAudioPlayer(require("@/assets/sounds/win.mp3"), PLAYER_OPTIONS);
+  const bigWin = useAudioPlayer(require("@/assets/sounds/bigwin.mp3"), PLAYER_OPTIONS);
 
   useEffect(() => {
     spin.loop = true;
